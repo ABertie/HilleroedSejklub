@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-public class Address
+﻿public class Address
 {
     public string Road;
     public string RoadNumber;
@@ -12,6 +8,12 @@ public class Address
 
     public Address(string road, string roadNumber, string city, string postalCode, string municipality)
     {
+        ArgumentNullException.ThrowIfNullOrWhiteSpace(road);
+        ArgumentNullException.ThrowIfNullOrWhiteSpace(roadNumber);
+        ArgumentNullException.ThrowIfNullOrWhiteSpace(city);
+        ArgumentNullException.ThrowIfNullOrWhiteSpace(postalCode);
+        ArgumentNullException.ThrowIfNullOrWhiteSpace(municipality);
+
         Road = road;
         RoadNumber = roadNumber;
         City = city;
@@ -25,9 +27,6 @@ public class Address
             Adresse: {{RoadNumber}} {{Road}}, {{City}} {{PostalCode}}, {{Municipality}}
             """;
     }
-
-
-
 
 }
 
