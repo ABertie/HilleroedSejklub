@@ -11,11 +11,11 @@
         public int Length { get; set; }
         public int Width { get; set; }
         public int Weight { get; set; }
-        //public List<Service> ServiceLog = [];
+        public List<Service> ServiceLog = [];
 
-        public Boat(int id, string name, string type, string model, string engine, int yearOfManufacture,int length,int width,int weight)
+        public Boat(string name, string type, string model, string engine, int yearOfManufacture,int length,int width,int weight)
         {
-            Id = id;
+            //Id = id;
             Name = name;
             Type = type;
             Model = model;
@@ -25,6 +25,13 @@
             Width = width;
             Weight = weight;
         }
+
+        public Service AddService(Service service)
+        {
+            if (ServiceLog.Contains(service)) ServiceLog.Add(service); 
+            return service;
+        }
+        // get futere, past, update og delete mangler
 
         public override string ToString()
         {
@@ -41,7 +48,5 @@
                 Weight: {{Weight}}
             """;
         }
-
-        // Mangler Methods
     }
 }
