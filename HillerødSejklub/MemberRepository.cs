@@ -16,7 +16,7 @@
             repository[key] = newMember;
             return newMember;
         }
-        throw new Exception("The member you are trying to opdate does not exict");
+        throw new ArgumentException("The member you are trying to opdate does not exict");
     }
 
     public void GetAll()
@@ -33,7 +33,7 @@
             repository.Remove(key);
             return member;
         }
-        throw new Exception("The member you are trying to delete does not exict");
+        throw new ArgumentException("The member you are trying to delete does not exict");
     }
 
 }
