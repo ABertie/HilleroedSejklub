@@ -11,11 +11,11 @@
         public int Length { get; set; }
         public int Width { get; set; }
         public int Weight { get; set; }
-        //public List<Service> ServiceLog = [];
+        public List<Service> ServiceLog = [];
 
-        public Boat(int id, string name, string type, string model, string engine, int yearOfManufacture,int length,int width,int weight)
+        public Boat(string name, string type, string model, string engine, int yearOfManufacture, int length, int width, int weight)
         {
-            Id = id;
+            //Id = id;
             Name = name;
             Type = type;
             Model = model;
@@ -24,6 +24,58 @@
             Length = length;
             Width = width;
             Weight = weight;
+        }
+
+        public Service AddService(Service service)
+        {
+            if (ServiceLog.Contains(service))
+                ServiceLog.Add(service);
+            return service;
+        }
+
+        public Service GetService(int id)
+        {
+            return ServiceLog[id];
+        }
+
+        public List<Service> GetAllService()
+        {
+            return ServiceLog;
+        }
+
+        public List<Service> GetFutere()
+        {
+            List<Service> list = [];
+            foreach (Service service in ServiceLog)
+            {
+                if (service.DateOfService.Date > DateTime.Now)
+                    list.Add(service);
+            }
+            return list;
+        }
+
+        public List<Service> GetPast()
+        {
+            List<Service> list = [];
+            foreach (Service service in ServiceLog)
+            {
+                if (service.DateOfService.Date < DateTime.Now)
+                    list.Add(service);
+            }
+            return list;
+        }
+
+        public Service UpdateService(int id, Service newService)
+        {
+            ServiceLog[id] = newService;
+            return newService;
+        }
+
+        public Service DeleteService(int id)
+        {
+            Service service = ServiceLog[id];
+            ServiceLog.Remove(service);
+            return service;
         }
 
         public override string ToString()
@@ -41,7 +93,5 @@
                 Weight: {{Weight}}
             """;
         }
-
-        // Mangler Methods
     }
 }
