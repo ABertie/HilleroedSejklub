@@ -46,7 +46,7 @@ public class Member
     public override string ToString()
     {
         return $$"""
-                Memeber: 
+                Member: 
                     Name: {{Name}}
                     Age: {{Age}}
                     Phonenumber: {{Phonenumber}}
