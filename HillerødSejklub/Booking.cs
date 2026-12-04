@@ -23,7 +23,21 @@
                 throw new ArgumentException($"Start date {startDate} can't be after end date {endDate}.");
             }
 
-           
+           if (id <= 0)
+            {
+                throw new ArgumentException($"Id {id} must be greater than 0.");
+            }
+
+           if (startDate == DateTime.MinValue)
+            {
+                throw new ArgumentException($"Start date is invalid");
+            }
+
+           if (endDate == DateTime.MinValue)
+            {
+                throw new ArgumentException($"End date is invalid");
+            }
+
         }
 
         public override string ToString()
