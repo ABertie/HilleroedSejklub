@@ -8,6 +8,10 @@
 
         public Service(DateTime dateOfService, string provider, Address location)
         {
+            ArgumentNullException.ThrowIfNullOrWhiteSpace(provider);
+            if (dateOfService == DateTime.MinValue)
+                throw new ArgumentNullException($"Date of service {dateOfService} is invalid!");
+
             DateOfService = dateOfService;
             Provider = provider;
             Location = location;
@@ -19,8 +23,13 @@
         public string WhatsBroken;
         public DateTime DateOfDiscovery;
 
-        public Repaire(string whatsBroken,DateTime dateOfDiscovery, DateTime dateOfService, string provider, Address location) : base(dateOfService, provider, location)
+        public Repaire(string whatsBroken,DateTime dateOfDiscovery, DateTime dateOfService, string provider, Address location) 
+            : base(dateOfService, provider, location)
         {
+            ArgumentNullException.ThrowIfNullOrWhiteSpace(whatsBroken);
+            if (dateOfDiscovery == DateTime.MinValue)
+                throw new ArgumentNullException($"Date of Discovery {dateOfDiscovery} is invalid!");
+
             WhatsBroken = whatsBroken;
             DateOfDiscovery = dateOfDiscovery;
         }
@@ -29,8 +38,8 @@
         {
             return $$"""
                 Whats broken: {{WhatsBroken}}
-                Date of discovery: {{DateOfDiscovery}}
-                Date of service: {{DateOfService}}
+                Date of discovery: {{DateOfDiscovery:yyyy-MM-dd HH:mm}}
+                Date of service: {{DateOfService:yyyy-MM-dd HH:mm}}
                 Provider: {{Provider}}
                 """;
         }
@@ -39,8 +48,11 @@
     {
         public string NeedOpkeep;
 
-        public Maintenance(string needOpkeep, DateTime dateOfService, string provider, Address location) : base(dateOfService, provider, location)
+        public Maintenance(string needOpkeep, DateTime dateOfService, string provider, Address location) 
+            : base(dateOfService, provider, location)
         {
+            ArgumentNullException.ThrowIfNullOrWhiteSpace(needOpkeep);
+
             NeedOpkeep = needOpkeep;
         }
 
@@ -48,7 +60,7 @@
         {
             return $$"""
                 Whats broken: {{NeedOpkeep}}
-                Date of service: {{DateOfService}}
+                Date of service: {{DateOfService:yyyy-MM-dd HH:mm}}
                 Provider: {{Provider}}
                 """;
         }
