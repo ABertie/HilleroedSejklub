@@ -19,10 +19,10 @@
         throw new ArgumentException("The member you are trying to opdate does not exict");
     }
 
-    public void GetAll()
+    public List<Member> GetAll()
     {
-        foreach (var member in repository.Values)
-            Console.WriteLine(member);
+
+        return [..repository.Values];
     }
 
     public Member Delete(int key)
