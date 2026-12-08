@@ -3,23 +3,40 @@
 public class ClubEvent
 {
     public int Id = 1;
-    public string EventName;
+    public string _eventName;
     public DateTime Date;
     public Address Place;
-    public string Description;
+    public string _description;
 
     public List<ClubEventRegistration> Registration = new List<ClubEventRegistration>();
 
+    public string EventName
+    {
+        get { return _eventName; }
+        set
+        {
+            if (string.IsNullOrWhiteSpace(value))
+                throw new ArgumentException("Event Name can not be empty or whiteSpace");
+            _eventName = value;
+        }
+    }
+
+    public string Description
+    {
+        get { return _description; }
+        set
+        {
+            if (string.IsNullOrWhiteSpace(value))
+                throw new ArgumentException("There must be a description of the event you are trying to add");
+        }
+    }
+
     public ClubEvent(string eventName, DateTime date, Address place, string description)
     {
-        ArgumentNullException.ThrowIfNullOrWhiteSpace(eventName);
-        ArgumentNullException.ThrowIfNullOrWhiteSpace(description);
-
-
         EventName = eventName;
         Date = date;
         Place = place;
-        Description = description; 
+        Description = description;
     }
 
     public ClubEventRegistration AddRegistration(Member member)
@@ -40,7 +57,7 @@ public class ClubEvent
 
     public ClubEventRegistration UpdateRegistration(int id, ClubEventRegistration newClubEventRegistration)
     {
-        if (Registration[id] != null) 
+        if (Registration[id] != null)
         {
             Registration[id] = newClubEventRegistration;
             return newClubEventRegistration;
