@@ -2,6 +2,8 @@
 {
     static int NextId = 1; 
     public Dictionary<int, ClubEvent> repository = new Dictionary<int, ClubEvent>() ;
+    
+    public ClubEventRepository(){ }
 
     public List<ClubEvent> GetFutureEvents()
     {
@@ -34,7 +36,7 @@
             repository[key] = newClubEvent;
             return newClubEvent;
         }
-        throw new Exception("The Club Event you are trying to opdate does not exict");
+        throw new Exception("The Club Event you are trying to update does not exict");
     }
 
     public void GetAll()
@@ -54,6 +56,14 @@
         throw new Exception("The Club Event you are trying to delete does not exict");
     }
 
+    public ClubEvent Get(int key)
+    {
+        if (repository.ContainsKey(key))
+        {
+            return repository[key];
+        }
+        throw new Exception("The Club Event you are trying to find does not exict");
+    }
 
 
 
