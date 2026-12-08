@@ -9,34 +9,37 @@
 
         public Boat Add(Boat boat)
         {
-            //Boat Boat = new(nextId++, boat.Name, boat.Type, boat.Model, boat.Engine, boat.YearOfManufacture, boat.Length, boat.Width, boat.Weight);
-            boat.Id = nextId++;
-            repository.Add(boat.Id, boat); 
+            repository.Add(boat.Id = nextId++, boat); 
             return boat;
         }
 
         public Boat Get(int id)
         {
+            if (!repository.ContainsKey(id))
+                throw new Exception($"The boat with id {id} is not found.");
+
             return repository[id];
         }
 
         public List<Boat> GetAll()
-        {
-            List<Boat> list = [];
-            foreach (Boat boat in repository.Values)
-                list.Add(boat);
-           
-            return list;
+        {     
+            return [.. repository.Values];
         }
 
         public Boat Update(int id, Boat newBoat)
         {
-            repository[id] = newBoat;
+            if (!repository.ContainsKey(id))
+                throw new Exception($"The boat with id {id} is not found.");
+
+            repository[newBoat.Id = id] = newBoat;
             return newBoat;
         }
 
         public Boat Delete(int id)
         {
+            if (!repository.ContainsKey(id))
+                throw new Exception($"The boat with id {id} is not found.");
+
             Boat boat = repository[id];
             repository.Remove(id);
             return boat;
