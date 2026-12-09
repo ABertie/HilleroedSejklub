@@ -61,7 +61,7 @@
             set
             {
                 if (value == DateOnly.MinValue)
-                    throw new ArgumentNullException($"Manufacture date {value} is invalid!");
+                    throw new ArgumentOutOfRangeException($"Manufacture date {value} is invalid!");
                 if (value > DateOnly.FromDateTime(DateTime.Now))
                     throw new ArgumentOutOfRangeException($"Manufacture date {value} cannot be in the future!");
                 _manufactureDate = value;

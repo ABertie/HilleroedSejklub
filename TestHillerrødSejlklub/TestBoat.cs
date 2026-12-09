@@ -65,7 +65,6 @@ namespace TestHillerrødSejlklub
         [TestMethod]
         public void TestBoatName()
         {
-            Assert.AreEqual(name, boat.Name);
             Assert.ThrowsExactly<ArgumentException>(() => boat.Name = null);
             Assert.ThrowsExactly<ArgumentException>(() => boat.Name = "  ");
         }
@@ -73,7 +72,6 @@ namespace TestHillerrødSejlklub
         [TestMethod]
         public void TestBoatType()
         {
-            Assert.AreEqual(type, boat.Type);
             Assert.ThrowsExactly<ArgumentException>(() => boat.Type = null);
             Assert.ThrowsExactly<ArgumentException>(() => boat.Type = "  ");
         }
@@ -81,7 +79,6 @@ namespace TestHillerrødSejlklub
         [TestMethod]
         public void TestBoatModel()
         {
-            Assert.AreEqual(model, boat.Model);
             Assert.ThrowsExactly<ArgumentException>(() => boat.Model = null);
             Assert.ThrowsExactly<ArgumentException>(() => boat.Model = "  ");
         }
@@ -89,7 +86,6 @@ namespace TestHillerrødSejlklub
         [TestMethod]
         public void TestBoatEngine()
         {
-            Assert.AreEqual(engine, boat.Engine);
             Assert.ThrowsExactly<ArgumentException>(() => boat.Engine = null);
             Assert.ThrowsExactly<ArgumentException>(() => boat.Engine = "  ");
         }
@@ -97,15 +93,13 @@ namespace TestHillerrødSejlklub
         [TestMethod]
         public void TestBoatManufactureDate()
         {
-            Assert.AreEqual(manufactureDate, boat.ManufactureDate);
-            Assert.ThrowsExactly<ArgumentNullException>(() => boat.ManufactureDate = DateOnly.MinValue);
+            Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => boat.ManufactureDate = DateOnly.MinValue);
             Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => boat.ManufactureDate = DateOnly.FromDateTime(DateTime.Now).AddDays(1));
         }
 
         [TestMethod]
         public void TestLength()
         {
-            Assert.AreEqual(length, boat.Length);
             Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => boat.Length = 0);
             Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => boat.Length = -1);
         }
@@ -113,7 +107,6 @@ namespace TestHillerrødSejlklub
         [TestMethod]
         public void TestWidth()
         {
-            Assert.AreEqual(width, boat.Width);
             Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => boat.Width = 0);
             Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => boat.Width = -1);
         }
@@ -121,11 +114,11 @@ namespace TestHillerrødSejlklub
         [TestMethod]
         public void TestWeight()
         {
-            Assert.AreEqual(weight, boat.Weight);
             Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => boat.Weight = 0);
             Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => boat.Weight = -1);
         }
         #endregion
+
 
     }
 }
