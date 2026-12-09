@@ -4,8 +4,8 @@
     {
         #region Instance fields
         private string _name, _type, _model, _engine;
-        private DateTime _manufactureDate;
-        private int _length, _width, _weight;
+        private DateOnly _manufactureDate;
+        private double _length, _width, _weight;
         #endregion
 
         #region Properties
@@ -29,29 +29,96 @@
             {
                 if (string.IsNullOrWhiteSpace(value))
                     throw new ArgumentException("Type can not be null or white space!");
-                _name = value;
+                _type = value;
             }
         }
 
-        public string Model;
-        public string Engine;
-        public DateTime ManufactureDate;
-        public double Length, Width, Weight;
+        public string Model
+        { 
+            get { return _model; }
+            set
+            {
+                if (string.IsNullOrWhiteSpace(value))
+                    throw new ArgumentException("Model can not be null or white space!");
+                _model = value;
+            }
+        }
+
+        public string Engine
+        {
+            get { return _engine; }
+            set
+            {
+                if (string.IsNullOrWhiteSpace(value))
+                    throw new ArgumentException("Engine can not be null or white space!");
+                _engine = value;
+            }
+        }
+
+        public DateOnly ManufactureDate
+        {
+            get { return _manufactureDate; }
+            set
+            {
+                if (value == DateOnly.MinValue)
+                    throw new ArgumentNullException($"Manufacture date {value} is invalid!");
+                if (value > DateOnly.FromDateTime(DateTime.Now))
+                    throw new ArgumentOutOfRangeException($"Manufacture date {value} cannot be in the future!");
+                _manufactureDate = value;
+            }
+        }
+
+        public double Length
+        {
+            get { return _length; }
+            set
+            {
+                if (value == 0)
+                {
+                    throw new ArgumentOutOfRangeException($"Length {value} cannot be 0!");
+                }
+                if (double.IsNegative(value))
+                    throw new ArgumentOutOfRangeException($"Length {value} cannot be negative!");
+                _length = value;
+            }
+        }
+
+        public double Width
+        {
+            get { return _width; }
+            set
+            {
+                if (value == 0)
+                {
+                    throw new ArgumentOutOfRangeException($"Width {value} cannot be 0!");
+                }
+                if (double.IsNegative(value))
+                    throw new ArgumentOutOfRangeException($"Width {value} cannot be negative!");
+                _width = value;
+            }
+        }
+
+        public double Weight
+        {
+            get { return _weight; }
+            set
+            {
+                if (value == 0)
+                {
+                    throw new ArgumentOutOfRangeException($"Weight {value} cannot be 0!");
+                }
+                if (double.IsNegative(value))
+                    throw new ArgumentOutOfRangeException($"Weight {value} cannot be negative!");
+                _weight = value;
+            }
+        }
+
         public List<Service> ServiceLog = [];
         #endregion
 
         #region Constructor
-        public Boat(string name, string type, string model, string engine, DateTime manufactureDate, double length, double width, double weight)
+        public Boat(string name, string type, string model, string engine, DateOnly manufactureDate, double length, double width, double weight)
         {
-            ArgumentNullException.ThrowIfNullOrWhiteSpace(type);
-            ArgumentNullException.ThrowIfNullOrWhiteSpace(model);
-            ArgumentNullException.ThrowIfNullOrWhiteSpace(engine);
-            if (manufactureDate == DateTime.MinValue)
-                throw new ArgumentNullException($"Manufacture date {manufactureDate} is invalid!");
-            if (manufactureDate > DateTime.Now)
-                throw new ArgumentOutOfRangeException($"Manufacture date {manufactureDate} cannot be in the future!");
-
-            //Id = id; // kan være at dette skal laves om på et tidpunkt
             Name = name;
             Type = type;
             Model = model;
