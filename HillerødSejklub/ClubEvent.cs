@@ -4,7 +4,7 @@ public class ClubEvent
 {
     public int Id = 1;
     public string _eventName;
-    public DateTime Date;
+    public DateTime _date;
     public Address Place;
     public string _description;
 
@@ -28,8 +28,20 @@ public class ClubEvent
         {
             if (string.IsNullOrWhiteSpace(value))
                 throw new ArgumentException("There must be a description of the event you are trying to add");
+            _description = value;
         }
     }
+
+    public DateTime Date
+    {
+        get { return _date; }
+        set
+        {
+            if (value == DateTime.MinValue)
+                throw new ArgumentOutOfRangeException("There must be a date for the ClubEvent");
+            _date = value;
+        }
+    } 
 
     public ClubEvent(string eventName, DateTime date, Address place, string description)
     {
