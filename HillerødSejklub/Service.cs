@@ -2,6 +2,7 @@
 {
     public abstract class Service
     {
+        public int Id { get; set; }
         public DateTime DateOfService;
         public string Provider;
         public Address Location;

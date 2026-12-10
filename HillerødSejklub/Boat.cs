@@ -3,6 +3,7 @@
     public class Boat
     {
         #region Instance fields
+        private int NextId = 1;
         private string _name, _type, _model, _engine;
         private DateOnly _manufactureDate;
         private double _length, _width, _weight;
@@ -34,7 +35,7 @@
         }
 
         public string Model
-        { 
+        {
             get { return _model; }
             set
             {
@@ -113,7 +114,7 @@
             }
         }
 
-        public List<Service> ServiceLog = [];
+        private Dictionary<int, Service> ServiceLog = [];
         #endregion
 
         #region Constructor
@@ -133,54 +134,65 @@
         #region Methods
         public Service AddService(Service service)
         {
-            ServiceLog.Add(service);
+            service.Id = NextId++;
+            ServiceLog.Add(service.Id, service);
             return service;
         }
 
         public Service GetService(int id)
         {
-            if (ServiceLog[id] == null)
-                throw new Exception("The service with is not found.");
+            if (ServiceLog.ContainsKey(id))
+                return ServiceLog[id];
 
-            return ServiceLog[id];
+            throw new Exception("The service with is not found.");
         }
 
-        public List<Service> GetFutere()
+        public List<Service> GetAllService()
         {
-            //List<Service> list = [];
-            //foreach (Service service in ServiceLog)
+            return [.. ServiceLog.Values];
+        }
+
+        public List<Service> GetFutereService()
+        {
+            List<Service> list = [.. ServiceLog.Values];
+            //foreach (Service service in ServiceLog.Values)
             //    if (service.DateOfService.Date > DateTime.Now)
             //        list.Add(service);
 
-            return ServiceLog.FindAll(s => s.DateOfService.Date > DateTime.Now);
+            return list.FindAll(s => s.DateOfService.Date > DateTime.Now);
         }
 
-        public List<Service> GetPast()
+        public List<Service> GetPastService()
         {
-            //List<Service> list = [];
+            List<Service> list = [.. ServiceLog.Values];
             //foreach (Service service in ServiceLog)
             //    if (service.DateOfService.Date <= DateTime.Now)
             //        list.Add(service);
 
-            return ServiceLog.FindAll(s => s.DateOfService.Date <= DateTime.Now);
+            return list.FindAll(s => s.DateOfService.Date <= DateTime.Now);
         }
 
         public Service UpdateService(int id, Service newService)
         {
-            if (ServiceLog[id] == null)
-                throw new Exception("The service with is not found.");
+            if (ServiceLog.ContainsKey(id))
+            {
+                newService.Id = id;
+                return ServiceLog[id] = newService;
+            }
 
-            return ServiceLog[id] = newService;
+            throw new Exception($"The service with id {id} is not found.");
         }
 
         public Service DeleteService(int id)
         {
-            if (ServiceLog[id] == null)
-                throw new Exception("The service with is not found.");
+            if (ServiceLog.ContainsKey(id))
+            {
+                Service service = ServiceLog[id];
+                ServiceLog.Remove(id);
+                return service;
+            }
 
-            Service service = ServiceLog[id];
-            ServiceLog.Remove(service);
-            return service;
+            throw new Exception($"The service with id {id} is not found.");
         }
 
         public override string ToString()
