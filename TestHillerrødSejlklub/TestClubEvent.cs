@@ -81,7 +81,6 @@ public class TestClubEvent
         {
             #region Arrange 
             ClubEvent clubEvent = new("Julefrokost", new DateTime(2026, 12, 12, 17, 30, 0), new("Julevej", "1", "Juleby", "1000", "JuleByKomune"), "Julefrokost med underholdning og god mad");
-            //ClubEvent clubEvent2 = new("Påskefrokost", new DateTime(2026, 12, 12, 17, 30, 0), new("Påskevej", "1", "Påskeby", "1000", "PåskeByKomune"), "Påskefrokost med underholdning og god mad");
             int lengthBefore = clubEvent.Registrations.Count;
             #endregion
 

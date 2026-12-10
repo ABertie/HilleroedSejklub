@@ -1,9 +1,9 @@
 ﻿public class ClubEventRepository
 {
-    static int NextId = 1; 
-    public Dictionary<int, ClubEvent> repository = new Dictionary<int, ClubEvent>() ;
+    private int NextId = 1; 
+    private Dictionary<int, ClubEvent> repository = new Dictionary<int, ClubEvent>() ;
     
-    public ClubEventRepository(){ }
+    public ClubEventRepository(){ } 
 
     public List<ClubEvent> GetFutureEvents()
     {
@@ -16,8 +16,8 @@
                 list.Add(clubEvent);
             }
         }
-        if (list.Count == 0)
-            throw new InvalidOperationException("There is no future club evnts scheduled");
+        //if (list.Count == 0)
+        //    throw new InvalidOperationException("There is no future club evnts scheduled");
             
         return list; 
     }
@@ -40,10 +40,9 @@
         throw new Exception("The Club Event you are trying to update does not exict");
     }
 
-    public void GetAll()
+    public List<ClubEvent> GetAll()
     {
-        foreach (var clubEvent in repository.Values)
-            Console.WriteLine(clubEvent);
+        return [.. repository.Values];
     }
 
     public ClubEvent Delete(int key)
