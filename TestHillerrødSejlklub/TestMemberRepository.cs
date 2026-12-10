@@ -34,14 +34,12 @@ public class TestMemberRepository
         #region Act 
         repository.Add(member1);
         Assert.AreSame(member1, repository.Get(1));
-        Member result = repository.Update(1, newMember);
+        repository.Update(1, newMember);
         #endregion
 
         #region Assert
-        Assert.AreSame(newMember, result);
         Assert.AreSame(newMember, repository.Get(1));
         Assert.ThrowsExactly<ArgumentException>(() => repository.Update(5, newMember));
-
         #endregion
 
     }
