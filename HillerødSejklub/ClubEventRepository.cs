@@ -25,7 +25,8 @@
 
     public ClubEvent Add(ClubEvent clubEvent)
     {
-        repository.Add(NextId++, clubEvent);
+        clubEvent.Id = NextId++;
+        repository.Add(clubEvent.Id, clubEvent);
         return clubEvent;
     }
 

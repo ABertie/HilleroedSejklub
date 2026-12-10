@@ -5,7 +5,8 @@
 
     public Member Add(Member member)
     {
-        repository.Add(NextId++, member);
+        member.Id = NextId++;
+        repository.Add(member.Id, member);
         return member;
     }
 

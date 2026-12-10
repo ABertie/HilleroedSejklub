@@ -2,22 +2,19 @@
 public class ClubEventRegistration
 {
     public Member Member;
-    public int Id ;
-    public string Name; 
+    public int ClubEventId; 
 
-    public ClubEventRegistration(Member member, int id,string name)
+    public ClubEventRegistration(Member member,int clubEventId)
     {
         Member = member;
-        Id = id;
-        Name = name; 
+        ClubEventId = clubEventId; 
     }
    
     public override string ToString()
     {
         return $$"""
             Member: {{Member}}
-            Event Name: {{Name}}
-            Event Id: {{Id}}
+            Event Id: {{ClubEventId}}
 
             """;
     }

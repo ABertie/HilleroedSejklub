@@ -17,6 +17,8 @@ public class Member
     public bool BoatLicence;
     private string _roll;
 
+    public int Id { get; set; }
+
     public string Name
     {
         get { return _name; }
