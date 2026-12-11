@@ -4,25 +4,59 @@
     public string _roadNumber;
     public string _city; 
     public string _postalCode;
-    public string Municipality; 
+    public string _municipality; 
 
     public string Road
     {
         get { return _road; }
         set
         {
-            if ()
+            if (string.IsNullOrWhiteSpace(value))
+                throw new ArgumentException("Road cannot be empty");
+        }
+    }
+    public string RoadNumber
+    {
+        get { return _roadNumber; }
+        set
+        {
+            if (string.IsNullOrWhiteSpace(value))
+                throw new ArgumentException("RoadNumber cannot be empty");
+        }
+    }
+
+    public string City
+    {
+        get { return _city; }
+        set
+        {
+            if (string.IsNullOrWhiteSpace(value))
+                throw new ArgumentException("City cannot be empty");
+        }
+    }
+
+    public string PostalCode
+    {
+        get { return _postalCode; }
+        set
+        {
+            if (string.IsNullOrWhiteSpace(value))
+                throw new ArgumentException("PostalCode cannot be empty");
+        }
+    }
+      
+    public string Municipality 
+    {
+        get { return _municipality; }
+        set
+        {
+            if (string.IsNullOrWhiteSpace(value))
+                throw new ArgumentException("Municipality cannot be empty");
         }
     }
 
     public Address(string road, string roadNumber, string city, string postalCode, string municipality)
     {
-        ArgumentNullException.ThrowIfNullOrWhiteSpace(road);
-        ArgumentNullException.ThrowIfNullOrWhiteSpace(roadNumber);
-        ArgumentNullException.ThrowIfNullOrWhiteSpace(city);
-        ArgumentNullException.ThrowIfNullOrWhiteSpace(postalCode);
-        ArgumentNullException.ThrowIfNullOrWhiteSpace(municipality);
-
         Road = road;
         RoadNumber = roadNumber;
         City = city;
