@@ -1,10 +1,15 @@
 ﻿public class Address
 {
-    public string Road;
-    public string RoadNumber;
-    public string City;
-    public string PostalCode;
+    public string _road;
+    public string _roadNumber;
+    public string _city; 
+    public string _postalCode;
     public string Municipality; 
+
+    public void Road()
+    {
+
+    }
 
     public Address(string road, string roadNumber, string city, string postalCode, string municipality)
     {
