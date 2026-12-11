@@ -23,8 +23,8 @@ namespace TestHillerrødSejlklub
             double length = 7.7;
             double width = 2.5;
             double weight = 2000;
-            repaire = new Repaire("mast", new DateTime(2026, 11, 5, 12, 30, 0), new DateTime(2027, 1, 13, 13, 0, 0), "Bådservice Aps", new Address("Geminivej", "2", "Greve", "2670", "Greve"));
-            maintenance = new Maintenance("Antifouling paint", new(2026, 1, 14, 16, 0, 0), "Bådservice Aps", new Address("Geminivej", "2", "Greve", "2670", "Greve"));
+            repaire = new Repaire("mast", new DateTime(2027, 1, 13, 13, 0, 0), DateTime.Now.AddDays(30), "Bådservice Aps", new Address("Geminivej", "2", "Greve", "2670", "Greve"));
+            maintenance = new Maintenance("Antifouling paint", DateTime.Now.AddDays(-30), "Bådservice Aps", new Address("Geminivej", "2", "Greve", "2670", "Greve"));
 
             boat = new(name, type, model, engine, manufactureDate, length, width, weight);
             boat.AddService(repaire);
@@ -195,7 +195,7 @@ namespace TestHillerrødSejlklub
         public void TestUpdateService()
         {
             #region Arrange
-            Service newRepaire = new Repaire("propeller", new DateTime(2026, 11, 5, 12, 30, 0), new DateTime(2027, 1, 13, 13, 0, 0), "Bådservice Aps", new Address("Geminivej", "2", "Greve", "2670", "Greve"));
+            Service newRepaire = new Repaire("propeller", new DateTime(2027, 1, 13, 13, 0, 0), DateTime.Now.AddDays(30), "Bådservice Aps", new Address("Geminivej", "2", "Greve", "2670", "Greve"));
             #endregion
 
             #region Act
