@@ -7,7 +7,7 @@ namespace HillerødSejklubLib
 {
     public class BookingRepository
     {
-        private int nextId;
+        private int nextId = 1;
         private Dictionary<int, Booking> repository;
 
         public BookingRepository()
@@ -17,6 +17,7 @@ namespace HillerødSejklubLib
 
         public Booking Add(Boat boat, Address location, DateTime startDate, DateTime endDate, Member renter)
         {
+            CheckForDoubleBooking(0, boat, startDate, endDate);
             Booking booking = new Booking(nextId++, boat, location, startDate, endDate, renter);
             repository.Add(booking.Id, booking);
             return booking;
@@ -64,7 +65,9 @@ namespace HillerødSejklubLib
         public void UpdateBooking(int id, Boat boat, Address location, DateTime startDate, DateTime endDate, Member renter)
         {
             if (repository.ContainsKey(id))
+
             {
+                CheckForDoubleBooking(id, boat, startDate, endDate);
                 Booking booking = repository[id];
                 booking.Boat = boat;
                 booking.Location = location;
@@ -74,14 +77,33 @@ namespace HillerødSejklubLib
 
 
             }
+        }
 
-            else
+        private void CheckForDoubleBooking(int bookingId, Boat boat, DateTime startDate, DateTime endDate)
+        {
+            foreach (Booking existing in repository.Values)
             {
-                throw new Exception($"the Id from the booking you're trying to update does not exist.");
+                if (existing.Id != bookingId)
+                {
+                    if (existing.Boat.Id == boat.Id)
+                    {
+                        if (startDate < existing.EndDate)
+                        {
+                            if (endDate > existing.StartDate)
+                            {
+                                throw new InvalidOperationException(
+                                    "This boat is already booked.");
+
+
+
+                            }
+                        }
+                    }
+
+                }
             }
 
         }
     }
-
 }
 
