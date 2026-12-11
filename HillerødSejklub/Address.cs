@@ -6,9 +6,13 @@
     public string _postalCode;
     public string Municipality; 
 
-    public void Road()
+    public string Road
     {
-
+        get { return _road; }
+        set
+        {
+            if ()
+        }
     }
 
     public Address(string road, string roadNumber, string city, string postalCode, string municipality)

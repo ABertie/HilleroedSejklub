@@ -4,7 +4,7 @@
     public sealed class TestAddress
     {
         [TestMethod]
-        public void TestMethod1()
+        public void TestMethod()
         {
 
 
