@@ -16,8 +16,6 @@
                 list.Add(clubEvent);
             }
         }
-        //if (list.Count == 0)
-        //    throw new InvalidOperationException("There is no future club evnts scheduled");
             
         return list; 
     }
@@ -64,13 +62,6 @@
         }
         throw new Exception("The Club Event you are trying to find does not exict");
     }
-
-
-
-
-
-
-
 
 }
 
