@@ -13,6 +13,7 @@
         {
             if (string.IsNullOrWhiteSpace(value))
                 throw new ArgumentException("Road cannot be empty");
+            _road = value; 
         }
     }
     public string RoadNumber
@@ -22,6 +23,8 @@
         {
             if (string.IsNullOrWhiteSpace(value))
                 throw new ArgumentException("RoadNumber cannot be empty");
+            _roadNumber = value; 
+
         }
     }
 
@@ -32,6 +35,7 @@
         {
             if (string.IsNullOrWhiteSpace(value))
                 throw new ArgumentException("City cannot be empty");
+            _city = value;
         }
     }
 
@@ -42,6 +46,7 @@
         {
             if (string.IsNullOrWhiteSpace(value))
                 throw new ArgumentException("PostalCode cannot be empty");
+            _postalCode = value;
         }
     }
       
@@ -52,6 +57,7 @@
         {
             if (string.IsNullOrWhiteSpace(value))
                 throw new ArgumentException("Municipality cannot be empty");
+            _municipality = value; 
         }
     }
 
