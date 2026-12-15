@@ -1,4 +1,5 @@
 <Solution>
   <Project Path="HillerødSejklub/HillerødSejklubLib.csproj" />
+  <Project Path="HillerødSejlklubLib.Tests/HillerødSejlklubLib.Tests.csproj" Id="802c14e8-811b-4ae4-a256-2973ca1eec84" />
   <Project Path="TestHillerrødSejlklub/TestHillerrødSejlklub.csproj" Id="9b2a649d-c36c-48bf-90a6-3e3f97519b9a" />
 </Solution>
