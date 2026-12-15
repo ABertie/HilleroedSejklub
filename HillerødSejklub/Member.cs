@@ -3,37 +3,81 @@ using System.Collections.Generic;
 using System.Net.Sockets;
 using System.Security.Cryptography.X509Certificates;
 using System.Text;
+using System.Xml.Linq;
 
-//public enum BoatLicence
-//{
-//    CompetencyCertificate, 
-//    SpeedboatCertificate
-//}
  
 public class Member
 {
 #nullable enable
-    public string Name;
-    public int Age;
-    public string Phonenumber;
-    public string Email;
+    private string _name;
+    private int _age;
+    private string _phonenumber;
+    private string _email;
     public Address Address;
     public bool BoatLicence;
-    public string Roll;
+    private string _roll;
 
+    public int Id { get; set; }
+
+    public string Name
+    {
+        get { return _name; }
+        set
+        {
+            if (string.IsNullOrWhiteSpace(value))
+                throw new ArgumentException("Name can not be empty or white space");
+            _name = value;
+        }
+    }
+
+    public int Age
+    {
+        get { return _age; }
+        set
+        {
+            if (value < 15)
+                throw new ArgumentException("You must be 15 year old or over to have a membership");
+            _age = value;
+        }
+    }
+
+    public string Phonenumber
+    {
+        get { return _phonenumber; }
+        set
+        {
+            if (string.IsNullOrWhiteSpace(value))
+                throw new ArgumentException("Phonenumber can not be empty or white space");
+            if (value.Length < 8 || value.Length > 12)
+                throw new ArgumentException("Phonenumber must be between 8 and 12");
+            _phonenumber = value;
+        }
+    }
+
+    public string Email
+    {
+        get { return _email; }
+        set
+        {
+            if (string.IsNullOrWhiteSpace(value))
+                throw new ArgumentException("Email can not be empty or white space");
+            _email = value; 
+        }
+    }
+
+    public string Roll
+    {
+        get { return _roll; }
+        set
+        {
+            if (string.IsNullOrWhiteSpace(value))
+                throw new ArgumentException("Roll can not be empty or white space");
+            _roll = value; 
+        }
+    }
     public Member(string name, int age, string phonenumber, string email, Address address, bool boatlicence, string roll)
     {
-        ArgumentNullException.ThrowIfNullOrWhiteSpace(name);
-        ArgumentNullException.ThrowIfNullOrWhiteSpace(phonenumber);
-        ArgumentNullException.ThrowIfNullOrWhiteSpace(email);
-        ArgumentNullException.ThrowIfNullOrWhiteSpace(roll);
-
-        if (age > 15)
-            throw new ArgumentException("You must be 15 year old or over to have a membership");
-
-        if (phonenumber.Length > 8 || phonenumber.Length < 12)
-            throw new ArgumentException("Phonenumber must be between 8 and 12");
-
+     
         Name = name;
         Age = age;
         Phonenumber = phonenumber;
@@ -43,6 +87,7 @@ public class Member
         Roll = roll;
     }
 
+    
     public override string ToString()
     {
         return $$"""
@@ -59,5 +104,12 @@ public class Member
     }
 
 
+
+    
+   
+      
+        
+
+        
+
 }
- 

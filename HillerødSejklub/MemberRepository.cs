@@ -1,36 +1,46 @@
 ﻿public class MemberRepository
 {
-    static int NextId = 1;
+    private int NextId = 1;
     private Dictionary<int, Member> repository = new Dictionary<int, Member>();
 
     public Member Add(Member member)
     {
-        repository.Add(NextId++, member);
+        member.Id = NextId++;
+        repository.Add(member.Id, member);
         return member;
     }
 
-    public Member Update(int key, Member newMember)
+    public Member Update(int id, Member newMember)
     {
-        if (repository.ContainsKey(key))
+        if (repository.ContainsKey(id))
         {
-            repository[key] = newMember;
+            repository[id] = newMember;
             return newMember;
         }
         throw new ArgumentException("The member you are trying to opdate does not exict");
     }
 
-    public void GetAll()
+    public List<Member> GetAll()
     {
-        foreach (var member in repository.Values)
-            Console.WriteLine(member);
+        // .. Samme som at skrive -> forech => add to new list 
+        return [.. repository.Values];
     }
 
-    public Member Delete(int key)
+    public Member Get(int id)
     {
-        if (repository.ContainsKey(key))
+        if (repository.ContainsKey(id))
         {
-            Member member = repository[key];
-            repository.Remove(key);
+            return repository[id];
+        }
+        throw new ArgumentException("The member you are trying to get does not exict");
+    }
+
+    public Member Delete(int id)
+    {
+        if (repository.ContainsKey(id))
+        {
+            Member member = repository[id];
+            repository.Remove(id);
             return member;
         }
         throw new ArgumentException("The member you are trying to delete does not exict");
