@@ -2,59 +2,107 @@
 
 public class ClubEvent
 {
-    public int Id = 1;
-    public string EventName;
-    public DateTime Date;
-    public Address Place;
-    public string Description;
+    public int Id { get; set; }
+    public string _eventName;
+    public DateTime _date;
+    public Address _place;
+    public string _description;
 
-    public List<ClubEventRegistration> Registration = new List<ClubEventRegistration>();
+    public List<ClubEventRegistration> Registrations = new List<ClubEventRegistration>();
+
+    public string EventName
+    {
+        get { return _eventName; }
+        set
+        {
+            if (string.IsNullOrWhiteSpace(value))
+                throw new ArgumentException("Event Name can not be empty or whiteSpace");
+            _eventName = value;
+        }
+    }
+
+    public DateTime Date
+    {
+        get { return _date; }
+        set
+        {
+            if (value == DateTime.MinValue)
+                throw new ArgumentOutOfRangeException("There must be a date for the ClubEvent");
+            _date = value;
+        }
+    }
+
+    public Address Place
+    {
+        get { return _place; }
+        set
+        {
+            if (value == null)
+                throw new ArgumentNullException("Address cannot be null");
+            _place = value;
+        }
+    }
+
+    public string Description
+    {
+        get { return _description; }
+        set
+        {
+            if (string.IsNullOrWhiteSpace(value))
+                throw new ArgumentException("There must be a description of the event you are trying to add");
+            _description = value;
+        }
+    }
+
 
     public ClubEvent(string eventName, DateTime date, Address place, string description)
     {
-        ArgumentNullException.ThrowIfNullOrWhiteSpace(eventName);
-        ArgumentNullException.ThrowIfNullOrWhiteSpace(description);
-
-
         EventName = eventName;
         Date = date;
         Place = place;
-        Description = description; 
+        Description = description;
     }
+
+
 
     public ClubEventRegistration AddRegistration(Member member)
     {
-        ClubEventRegistration newRegistration = new(member, Id, EventName);
-        Registration.Add(newRegistration);
+        ClubEventRegistration newRegistration = new(member, Id);
+        Registrations.Add(newRegistration);
         return newRegistration;
     }
 
-    public ClubEventRegistration GetRegistration(int id)
+    public ClubEventRegistration GetRegistrationByMemberId(int memberId)
     {
-        if (Registration[id] != null)
+        foreach (var registration in Registrations) 
         {
-            return Registration[id];
+            if (registration.Member.Id == memberId)
+                return registration;
         }
         throw new Exception("The Club Event Resitration you are trying to find does not exict");
     }
 
-    public ClubEventRegistration UpdateRegistration(int id, ClubEventRegistration newClubEventRegistration)
-    {
-        if (Registration[id] != null) 
-        {
-            Registration[id] = newClubEventRegistration;
-            return newClubEventRegistration;
-        }
-        throw new Exception("The Club Event Registration you are trying to update does not exict");
-    }
+    //public ClubEventRegistration UpdateRegistration(int id, ClubEventRegistration newClubEventRegistration)
+    //{
+    //    if (Registrations[id] != null)
+    //    {
+    //        Registrations[id] = newClubEventRegistration;
+    //        return newClubEventRegistration;
+    //    }
+    //    throw new Exception("The Club Event Registration you are trying to update does not exict");
+    //}
 
-    public ClubEventRegistration DeleteRegistration(int id)
+    public ClubEventRegistration DeleteRegistration(int memberId)
     {
-        if (Registration[id] != null)
+        foreach (var registration in Registrations)
         {
-            ClubEventRegistration clubEventRegistration = Registration[id];
-            Registration.Remove(clubEventRegistration);
-            return clubEventRegistration;
+            if (registration.Member.Id == memberId)
+            {
+                ClubEventRegistration clubEventRegistration = registration;
+                Registrations.Remove(clubEventRegistration);
+                return clubEventRegistration;
+            }
+
         }
         throw new Exception("The Club Event Registration you are trying to delete does not exict");
     }
