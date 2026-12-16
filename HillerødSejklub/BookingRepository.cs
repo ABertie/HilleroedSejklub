@@ -46,7 +46,7 @@ namespace HillerødSejklubLib
         }
         public List<Booking> GetAll()
         {
-            return new List<Booking>(repository.Values);
+            return [.. repository.Values];
         }
 
         public List<Booking> GetAllByBoat(int boatId)
