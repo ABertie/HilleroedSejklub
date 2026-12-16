@@ -2,7 +2,7 @@
 using Newtonsoft.Json.Linq;
 using System.Xml.Linq;
 
-namespace TestHillerødSejlklub
+namespace TestHillerrødSejlklub
 {
     [TestClass]
     public class TestBooking
