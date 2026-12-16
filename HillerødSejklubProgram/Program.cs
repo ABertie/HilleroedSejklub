@@ -1,4 +1,5 @@
-﻿using HillerødSejklubLib;
+﻿using HillerødSejklubLib.Models;
+using HillerødSejklubLib.Repositorys;
 
 BoatRepository boatRepository = new();
 Boat boat = boatRepository.Add(new("Grete", "Sejlbåd", "Maxi 77", "Volvo Penta MB-10/100S", new DateOnly(1972, 1, 1), 7.7, 2.5, 2000));

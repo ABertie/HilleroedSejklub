@@ -1,4 +1,4 @@
-﻿using HillerødSejklubLib;
+﻿using HillerødSejklubLib.Models;
 using Newtonsoft.Json.Linq;
 using System.Xml.Linq;
 using static Microsoft.ApplicationInsights.MetricDimensionNames.TelemetryContext;

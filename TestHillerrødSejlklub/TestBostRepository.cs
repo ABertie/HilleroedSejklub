@@ -1,4 +1,5 @@
-﻿using HillerødSejklubLib;
+﻿using HillerødSejklubLib.Models;
+using HillerødSejklubLib.Repositorys;
 using Newtonsoft.Json.Linq;
 using System.Xml.Linq;
 

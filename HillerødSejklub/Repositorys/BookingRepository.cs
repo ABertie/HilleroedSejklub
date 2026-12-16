@@ -1,9 +1,10 @@
-﻿using System;
+﻿using HillerødSejklubLib.Models;
+using System;
 using System.Collections.Generic;
 using System.Security.Cryptography.X509Certificates;
 using System.Text;
 
-namespace HillerødSejklubLib
+namespace HillerødSejklubLib.Repositorys
 {
     public class BookingRepository
     {

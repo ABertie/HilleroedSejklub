@@ -1,4 +1,4 @@
-﻿namespace HillerødSejklubLib
+﻿namespace HillerødSejklubLib.Models
 {
     public class Boat
     {
